@@ -29,34 +29,6 @@ Here is an explanation of each parameter.
 
 Here is how to use events in the code.
 
-### Triggering Events
-
-Events can be triggered in one of two places:
-
-- The `Event` API (`api.Event`), with `Event.trigger()`
-- A game object or other object that implements the `IEventEmitter` interface, with `object:emit()`.
-
-The basic syntax for both functions is the same:
-
-```lua
-Event.trigger(event_id[, event_args[, default_result]])
-```
-
-Here is an example of using each function.
-
-```lua
-local result = Event.trigger("my_mod.some_custom_event")
-
-local player = Chara.player()
-local result = player:emit("my_mod.some_custom_event", { argument = "Scut!", other_argument = 42 }, "default_result")
-```
-
-Here is an explanation of each argument to `Event.trigger()`/`IEventEmitter:emit()`:
-
-- `event_id`: An ID of a data entry of `base.event`. This determines the event to run.
-- `event_args`: Optional. A table of arguments to pass to the event handler. The specific arguments vary depending on the event type being triggered, so you need to look at either the documentation or existing places in the code that `Event.trigger()` is being called to determine what arguments should be used. If omitted, defaults to an empty table.
-- `default_result`: Optional. The default return value of the event. If omitted, defaults to `nil`.
-
 ### Registering/Unregistering Event Callbacks
 
 You can register an event callback in one of two ways:
@@ -113,6 +85,34 @@ player:disconnect_self("my_mod.some_event", "My event callback.")
 One important thing to note when registering events on game objects is the list of events will not be serialized when the game is saved. Thus, you should only call `:connect_self()` from within another event like `base.on_map_entered` to ensure the events are set up every time the object is loaded.
 
 Also, if you register an event on an item, it will be taken into account when the item is stacked with other items of the same type, so items with different sets of event callbacks will show up as separate item stacks. This also means that registering a callback on an item stack will cause the events to be preserved for all items if you separate the stack into two parts.
+
+### Triggering Events
+
+Events can be triggered in one of two places:
+
+- The `Event` API (`api.Event`), with `Event.trigger()`
+- A game object or other object that implements the `IEventEmitter` interface, with `object:emit()`.
+
+The basic syntax for both functions is the same:
+
+```lua
+Event.trigger(event_id[, event_args[, default_result]])
+```
+
+Here is an example of using each function.
+
+```lua
+local result = Event.trigger("my_mod.some_custom_event")
+
+local player = Chara.player()
+local result = player:emit("my_mod.some_custom_event", { argument = "Scut!", other_argument = 42 }, "default_result")
+```
+
+Here is an explanation of each argument to `Event.trigger()`/`IEventEmitter:emit()`:
+
+- `event_id`: An ID of a data entry of `base.event`. This determines the event to run.
+- `event_args`: Optional. A table of arguments to pass to the event handler. The specific arguments vary depending on the event type being triggered, so you need to look at either the documentation or existing places in the code that `Event.trigger()` is being called to determine what arguments should be used. If omitted, defaults to an empty table.
+- `default_result`: Optional. The default return value of the event. If omitted, defaults to `nil`.
 
 ### Debugging callbacks
 
