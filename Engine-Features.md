@@ -18,6 +18,25 @@ Here are some important methods of `IMapObject`:
 - `IMapObject:refresh()`: Refreshes this object, clearing and recaculating its temporary values. See *Temporary Values* below for more information.
 - `IMapObject:clone()`: Creates a copy of this object, assigning it a new UID.
 
+Map objects are created with `Chara.create()`, `Item.create()`, or `Feat.create()`. Their syntax is as follows:
+
+```lua
+local object = Chara.create(chara_id, x, y, options, location)
+```
+
+- `chara_id`: ID of the `base.chara` prototype to use.
+- `x`/`y`: Optional. X/Y coordinate on map. If omitted, selects a random open position.
+- `options`: Optional. List of options affecting creation.
+- `location`: Optional. Location to place this object in (see below). If omitted, defaults to the current global map.
+
+You can iterate the objects in a map using `Chara.iter()` or similar:
+
+```lua
+for _, chara in Chara.iter() do
+  Gui.mes(chara.name)
+end
+```
+
 ## Object Ownership and Locations
 Game objects can be contained in a "location". This is a data structure that fulfills the `ILocation` interface, and stores multiple game objects of a single type or multiple different types. The location can then be queried for a list of objects it contains. This is how game objects are spawned into the map.
 
@@ -30,7 +49,7 @@ Here are a few important methods of `ILocation`:
 - `ILocation:objects_at_pos(x, y)`: Returns an iterator of the objects at the given position.
 - `ILocation:iter()`: Returns an iterator of all the objects in the location.
 
-For convenience, many functions for creating game objects (like `Chara.create()`) have an extra parameter specifying which location should receive the object, defaulting to the current global map if omitted.
+For convenience, many functions for creating game objects (like `Chara.create()`) have an extra parameter specifying which location should receive the object, defaulting to the current global map (`Map.current()`) if omitted.
 
 ```lua
 -- Create a character in the current global map.
@@ -66,7 +85,6 @@ This system is implemented using the `IModdable` interface, which is included in
 It's possible to use the `method` argument of `:mod()` to change how the value is updated. For example, passing `"add"` will add to the value in `temp` instead of replacing it. This way, if you want to temporarily boost a character's DV by 20, irrespective of any previously applied buffs, you do `chara:mod("dv", 20, "add")`. Then, to retrieve this buffed value, you'd do `local dv = chara:calc("dv")`.
 
 ### Demonstration
-
 To demonstrate how this works, let's try temporarily modifying the player's field of view. In-game, open the REPL and run this code:
 
 ```lua
