@@ -185,7 +185,7 @@ You can see an example of this system by looking at [`mod/tools/api/gui/LogWidge
 ## Save Data
 Mods can serialize data to the current save file using the global `save` table. This is a freeform table that stores data related to each mod, under a subtable for each one. For example, `save.base` stores data related to the `base` mod. This is so data can be easily transferred between different versions of mods and different save files.
 
-To serialize data in a mod, simply save it in `save[mod_name]`:
+To serialize data in a mod, simply save it in `save[_MOD_NAME]`:
 
 ```lua
 save.my_mod.end_of_the_world = World.date():hours()
