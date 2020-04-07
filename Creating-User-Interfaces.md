@@ -142,3 +142,7 @@ In most cases, all you have to do to correct the problem is to edit your code an
 All functions in `Draw` operate in absolute screen space. Play around with this a bit by changing the color passed to `Draw.set_color` or the rectangle's coordinates/size and hotloading the file again. You can also check out functions like `Draw.line(x1, y1, x2, y2)`, `Draw.line_rect(x, y, width, height)` or `Draw.text(text, x, y, color, size)`. Do note, however, that these functions in the `Draw` API must be called in the `draw()` method, *not* `update()`.
 
 Of course, this is fairly low level, and you probably don't want to have to implement things like window drawing or positioning all by yourself. That's why `elona_sys` comes with a set of pre-made UI components used by Elona in various places. To properly use these components, we have to understand a bit more about the draw-and-update cycle of UI layers.
+
+## The UI Lifecycle
+
+(TODO.)
