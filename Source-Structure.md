@@ -42,7 +42,7 @@ Everything listed below is contained within the top level `src/` folder.
 
 [`internal/data/events.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/internal/data/events.lua): Defines the base set of events built in to the game (the ones prefixed with `base.`).
 
-[`mod/elona_sys/data/event.lua`/`mod/elona/data/event.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/elona/data/event.lua): More event definitions.
+[`mod/elona_sys/data/event.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/elona_sys/data/event.lua)/[`mod/elona/data/event.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/elona/data/event.lua): More event definitions.
 
 [`internal/data/schemas.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/internal/data/schemas.lua): Defines the built-in data types and documentation for them.
 
@@ -50,7 +50,7 @@ Everything listed below is contained within the top level `src/` folder.
 
 [`mod/elona/data/ai.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/elona/data/ai.lua): Contains a port of 1.22's AI to be somewhat more modular.
 
-[`mod/elona_sys/events.lua`/`mod/elona/events.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/elona/events.lua): These files implement a large amount of the game logic through the event system. They should be better organized later.
+[`mod/elona_sys/events.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/elona_sys/events.lua)/[`mod/elona/events.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/elona/events.lua): These files implement a large amount of the game logic implemented with event callbacks. They should be better organized later.
 
 [`mod/elona_sys/map_loader/`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/elona_sys/map_loader/): A map generator which loads maps from 1.22 and converts them to the format OpenNefia understands.
 
@@ -66,7 +66,7 @@ Everything listed below is contained within the top level `src/` folder.
 
 [`api/Rand.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/api/Rand.lua): Randomness.
 
-[`api/chara/IChara.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/api/feat/IChara.lua)/[`api/item/IItem.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/api/feat/IItem.lua)/[`api/feat/IFeat.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/api/feat/IFeat.lua): Interfaces containing the methods invokable on game objects with colon syntax (`:method()`). These are associated with the data types in `internal/data/schemas.lua` - objects backed by a definition of `base.chara` receive the `IChara` interface, and so on.
+[`api/chara/IChara.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/api/feat/IChara.lua)/[`api/item/IItem.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/api/feat/IItem.lua)/[`api/feat/IFeat.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/api/feat/IFeat.lua): Interfaces containing the methods invokable on game objects with colon syntax (`:method()`). These are associated with the data types in [`internal/data/schemas.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/internal/data/schemas.lua) - objects backed by a definition of `base.chara` receive the `IChara` interface, and so on.
 
 [`api/Draw.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/api/Draw.lua): Wrapper around LÖVE's graphics drawing API.
 
