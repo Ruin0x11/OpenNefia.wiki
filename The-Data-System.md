@@ -32,7 +32,7 @@ This returns an iterator returning each entry's ID. To make this into a list-lik
 
 Here is how to add new entries in the `data` table from within mods.
 
-```
+```lua
 data:add {
   _type = "base.chara",
   _id = "my_character",
