@@ -116,7 +116,7 @@ Also, if you register an event on an item, it will be taken into account when th
 
 ### Debugging callbacks
 
-You can print a list of the callbacks of any event in the REPL by using `Event.list()`.
+You can print a list of the globally registered callbacks of any event in the REPL by using `Event.list()`.
 
 ```lua
 Event.list("base.on_chara_created")
