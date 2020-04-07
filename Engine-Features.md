@@ -188,7 +188,7 @@ There is currently an early feature for adding "widgets" to the screen. This all
 You can see an example of this system by looking at [`mod/tools/api/gui/LogWidget.lua`](https://github.com/Ruin0x11/OpenNefia/tree/master/src/mod/tools/api/gui/LogWidget.lua). This is a simple widget that prints any log messages recorded to the screen. The actual registering of the widget takes place in [`mod/tools/exec/widgets.lua`](https://github.com/Ruin0x11/OpenNefia/tree/master/src/mod/tools/exec/widgets.lua).
 
 ## Save Data
-Mods can serialize data to the current save file using the global `save` table. This is a freeform table that stores data related to each mod, under a subtable for each one. For example, `save.base` stores data related to the `base` mod. This is so data can be easily transferred between different versions of mods and different save files.
+Mods can serialize data to the current save file using the global [`save`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/internal/global/save.lua) table. This is a freeform table that stores data related to each mod, under a subtable for each one. For example, `save.base` stores data related to the `base` mod. This is so data can be easily transferred between different versions of mods and different save files.
 
 To serialize data in a mod, simply save it in `save[_MOD_NAME]`:
 
