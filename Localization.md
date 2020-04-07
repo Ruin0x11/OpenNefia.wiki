@@ -40,7 +40,7 @@ These scripts should return a single table containing the localized data. The le
 
 - A string, containing the localized text.
 - A function, accepting parameters to localize and returning a string.
-- A list-like table of either of the above. When localized, one of the strings will be chosen randomly.
+- A list-like table of either of the above. When localized, one of the entries will be chosen randomly.
 
 Functions in localized string lists can use a set of special helper functions depending on the current language. For example, the function `he()` in the `en` language accepts an `IChara` game object and returns the a string with the appropriate subject pronoun based on the character's gender, visibility in the map, and other variables. For more information on what helper functions are available, check the code in the directory `internal/i18n/env`.
 
