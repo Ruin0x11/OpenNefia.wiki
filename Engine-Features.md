@@ -5,7 +5,7 @@ Game objects in OpenNefia are represented by an X and Y coordinate on the map gr
 
 Each map object comes with a `uid` field, which is a unique, monotonically increasing integer used for uniquely identifying the object. It is extremely important that this field is not manually modified, since it is used for bookkeeping throughout the engine.
 
-All game objects are backed by an entry of a data type, such as `base.chara`, `base.item` or `base.feat`, and also use methods from an interface, such as `IChara`, `IItem` or `IFeat`. These interfaces also include `IMapObject`, which include some common methods shared across all game objects.
+All game objects are backed by an entry of a data type, such as `base.chara`, `base.item` or `base.feat`, and also use methods from an interface, such as `IChara`, `IItem` or `IFeat`. These interfaces also include [`IMapObject`](https://github.com/Ruin0x11/OpenNefia/tree/master/src/api/IMapObject.lua), which include some common methods shared across all game objects.
 
 Here are some important methods of `IMapObject`:
 
@@ -38,7 +38,7 @@ end
 ```
 
 ## Object Ownership and Locations
-Game objects can be contained in a "location". This is a data structure that fulfills the `ILocation` interface, and stores multiple game objects of a single type or multiple different types. The location can then be queried for a list of objects it contains. This is how game objects are spawned into the map.
+Game objects can be contained in a "location". This is a data structure that fulfills the [`ILocation`](https://github.com/Ruin0x11/OpenNefia/tree/master/src/api/ILocation.lua) interface, and stores multiple game objects of a single type or multiple different types. The location can then be queried for a list of objects it contains. This is how game objects are spawned into the map.
 
 Here are a few important methods of `ILocation`:
 
@@ -75,7 +75,7 @@ To delete objects from the game world, you'll end up calling `IMapObject:remove_
 ## Temporary Values
 There are many things that can temporarily affect the parameters of a game object, such as buffs or status effects. To keep track of these changes, each game object has a table, named `temp`, which contains a set of calculated values for every modified parameter, separate from the "base" values of the object. When a buff is applied, the `temp` table is cleared and all the values are recalculated. This is the same way temporary values are handled in vanilla Elona, except in OpenNefia any parameter can be modified in this way, not just a hardcoded set like DV/PV or stats.
 
-This system is implemented using the `IModdable` interface, which is included in `IMapObject`. Here are some important methods of `IModdable`:
+This system is implemented using the [`IModdable`](https://github.com/Ruin0x11/OpenNefia/tree/master/src/api/IModdable.lua) interface, which is included in `IMapObject`. Here are some important methods of `IModdable`:
 
 - `IModdable:mod(field_name, value[, method])`: Modifies the temporary value of a field. This change will be cleared when `:refresh()` is called on the object. Essentially the same as `object.temp[field_name] = value`.
 - `IModdable:mod_base(field_name, value[, method])`: Modifies the base value of a field. Essentially the same as `object[field_name] = value`.
@@ -156,7 +156,7 @@ OpenNefia uses a system where multiple game interface layers can be drawn on top
 - Menus, prompts, etc.
 - REPL (if active)
 
-Any draw layer that can receive input implements the `IUiLayer` interface. This interface has a method named `:query()`, which will push the layer onto the stack and focus it for input. Here is an example, using `Prompt`, an `IUiLayer` for making a choice from several options:
+Any draw layer that can receive input implements the [`IUiLayer`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/api/gui/IUiLayer.lua) interface. This interface has a method named `:query()`, which will push the layer onto the stack and focus it for input. Here is an example, using [`Prompt`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/api/gui/Prompt.lua), an `IUiLayer` for making a choice from several options:
 
 ```lua
 local prompt = Prompt:new({"Yes", "No"})
@@ -173,14 +173,14 @@ end
 The internals of UI layers are covered in considerably more detail in
 [[Creating User Interfaces]].
 
-Additionally, the map renderer contains its own set of draw layers, where the main logic for drawing map objects on the screen is contained. In the codebase, these are found under `src/internal/layer`.
+Additionally, the map renderer contains its own set of draw layers, where the main logic for drawing map objects on the screen is contained. In the codebase, these are found under [`internal/layer/`](https://github.com/Ruin0x11/OpenNefia/tree/master/src/internal/layer/).
 
 There is currently a very early interface to add custom draw layers to the map renderer, but it is subject to a lot of change. This is used in a test mod for showing damage popups.
 
 ## UI Widgets
 There is currently an early feature for adding "widgets" to the screen. This allows you to do things like display logs or status bars in an extensible manner. All the HUD components of the original Elona, like the clock and message window, are supported by this system. The idea is that mods should be able to add new HUD elements and rearrange things programatically without the need for hardcoding things.
 
-You can see an example of this system by looking at `mod/tools/api/gui/LogWidget.lua`. This is a simple widget that prints any log messages recorded to the screen. The actual registering of the widget takes place in `mod/tools/exec/widgets.lua`
+You can see an example of this system by looking at [`mod/tools/api/gui/LogWidget.lua`](https://github.com/Ruin0x11/OpenNefia/tree/master/src/mod/tools/api/gui/LogWidget.lua). This is a simple widget that prints any log messages recorded to the screen. The actual registering of the widget takes place in [`mod/tools/exec/widgets.lua`](https://github.com/Ruin0x11/OpenNefia/tree/master/src/mod/tools/exec/widgets.lua).
 
 ## Save Data
 Mods can serialize data to the current save file using the global `save` table. This is a freeform table that stores data related to each mod, under a subtable for each one. For example, `save.base` stores data related to the `base` mod. This is so data can be easily transferred between different versions of mods and different save files.
