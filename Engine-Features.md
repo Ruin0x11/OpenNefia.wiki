@@ -1,9 +1,11 @@
 This page contains various pieces of information on features or conventions of the engine.
 
 ## Map Objects
-Game objects in OpenNefia are represented by an X and Y coordinate on the map grid. Characters, items, and map features are all game objects. All game objects are backed by an entry of a data type, such as `base.chara`, `base.item` or `base.feat`, and also use methods from an interface, such as `IChara`, `IItem` or `IFeat`. These interfaces also include `IMapObject`, which include some common methods shared across all game objects.
+Game objects in OpenNefia are represented by an X and Y coordinate on the map grid. Characters, items, and map features are all game objects.
 
 Each map object comes with a `uid` field, which is a unique, monotonically increasing integer used for uniquely identifying the object. It is extremely important that this field is not manually modified, since it is used for bookkeeping throughout the engine.
+
+All game objects are backed by an entry of a data type, such as `base.chara`, `base.item` or `base.feat`, and also use methods from an interface, such as `IChara`, `IItem` or `IFeat`. These interfaces also include `IMapObject`, which include some common methods shared across all game objects.
 
 Here are some important methods of `IMapObject`:
 
