@@ -10,7 +10,7 @@ data["base.chara"]["elona.putit"]
 
 A table will be printed to the REPL. This is the definition for this character. The first index is for the data type, the second is for the ID. This corresponds to the `_type` and `_id` fields of each entry. The usage of each data type is specific to the code that operates on them; this merely provides a way to store many data entries that all contain the same fields.
 
-A very useful feature is the `iter()` method for the table returned by the first index. Try running the following code:
+A very useful feature is the `iter()` method for the table returned by the first index. It returns a [luafun](https://github.com/luafun/luafun) iterator over the data entries of a certain type. Try running the following code:
 
 ```lua
 data["base.chara"]:iter():length()
@@ -27,6 +27,8 @@ This returns an iterator returning each entry's ID. To make this into a list-lik
 ```lua
 data["base.chara"]:iter():extract("_id"):to_list()
 ```
+
+For more information about iterators, see [luafun's documentation](https://luafun.github.io/).
 
 ## Adding new data
 
@@ -65,12 +67,10 @@ data:add_type {
    fields = {
       {
          name = "y_offset",
-         default = 0,       -- If unspecified with data:add(), this is the default value set.
-         type = "number"    -- Type of this field. If omitted, it is inferred from `default` if it is non-nil.
-         template = true,   -- If true, this value must be set and will be placed in the template uncommented.
-         doc = [[           -- Documentation for this field. It will be inserted as a comment in the template.
-Y offset of the sprite in pixels.
-         ]]
+         default = 0, -- If unspecified with data:add(), this is the default value set.
+         type = "number" -- Type of this field. If omitted, it is inferred from `default` if it is non-nil.
+         template = true, -- If true, this value must be set and will be placed in the template uncommented.
+         doc = "Y offset of the sprite in pixels." -- Documentation for this field. It will be inserted as a comment in the template.
       },
       -- <more fields...>
    }
