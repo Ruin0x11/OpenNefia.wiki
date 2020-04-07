@@ -105,7 +105,7 @@ The player's FOV is now `5`. Try setting the base value of the player and notice
 Chara.player().fov = 100
 ```
 
-It's possible to imagine creating a new item like a potion which applies a buff modifying the player's field of view in this manner.
+It's possible to imagine creating a new item like a potion which applies a buff modifying the player's field of view using this system.
 
 ### Using Temporary Values
 
