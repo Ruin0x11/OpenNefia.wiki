@@ -1,4 +1,4 @@
-Welcome to the OpenNefia wiki. This wiki will collect various bits of knowledge about how the engine works and tutorials relating to modding things.
+Welcome to the OpenNefia Wiki. This wiki will collect various bits of knowledge about how the engine works and tutorials relating to modding things.
 
 If you're just getting started with the project, read [[Development Environment Setup]].
 
