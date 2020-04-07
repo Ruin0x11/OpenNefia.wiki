@@ -13,7 +13,7 @@ There are two editors currently recommended for editing the source. These editor
 - VS Code: [https://code.visualstudio.com/](https://code.visualstudio.com/)
 - Emacs: [https://www.gnu.org/software/emacs/](https://www.gnu.org/software/emacs/)
 
-You can also use an editor not listed here, but note that in order to access the extra features you'll have to manually type out the appropriate commands in the REPL instead. (Of course, it's possible to write the extension for your favorite editor if you wish.)
+You can also use an editor not listed here, but note that in order to access the extra features you'll have to manually type out the appropriate commands in the REPL instead. (Of course, it's possible to write a new extension for your favorite editor if you wish.)
 
 For more information on how to use the editor extensions, see [Editor Extensions](Extras/Editor Extensions).
 
