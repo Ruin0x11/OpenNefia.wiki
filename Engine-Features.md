@@ -148,6 +148,11 @@ This is normal, and in some cases you can resume game execution by pressing <kbd
 
 Of course, support for this is flaky, and there still is much room for improvement. Even so, only being able to catch errors like this on the occasion can still save a lot of time that would have been spent restarting the engine from scratch.
 
+## Debug Breakpoints
+You can pause the game at certain points to debug things by using the global `pause()` function. This will suspend the game at the point it is called and start a special REPL with all local variables in scope bound to the its environment. If you change any local variables bound in this way in the REPL, the changes you make will be reflected when you exit out. This can be useful for quickly debugging issues.
+
+However, you should only use this function inside the `:update()` portion of UI layers, to avoid freezes and instability.
+
 ## Draw Layers
 OpenNefia uses a system where multiple game interface layers can be drawn on top of each other, and one layer at a time is focused and receives game input. When playing the game normally, the drawing order of layers usually looks like this:
 
