@@ -258,20 +258,10 @@ If the instance is modified such that an interface's requirements are no longer 
 
 Say you want to modify some functionality of a class, but do not want to use delegation. As an example, let's say you want to draw a putit's sprite next to every entry in a `UiList`. The standard `UiList` is drawn like so:
 
-Instead of using subclasses, the recommended way of accomplishing this is using prototype-based modification. To do this, create a new function that captures the `self` of the object you're instantiating. Then, call that function after you instantiate the "base class" of the object you want to modify and merge the functions it returns onto the object's instance using `table.merge`. Here is a complete example that you can run in-game:
+Instead of using subclasses, the recommended way of accomplishing this is using prototype-based modification. To do this, create a new function that captures the `self` of the object you're instantiating. Then, call that function after you instantiate the "base class" of the object you want to modify and merge the functions it returns onto the object's instance using `table.merge`. Here is an example of how this is done:
 
 ``` lua
-local Ui = require("api.Ui")
-
-local UiList = require("api.gui.UiList")
-local UiWindow = require("api.gui.UiWindow")
-local InputHandler = require("api.gui.InputHandler")
-local IInput = require("api.gui.IInput")
-local IUiLayer = require("api.gui.IUiLayer")
-
 local ListExtExample = class.class("ListExtExample", IUiLayer)
-
-ListExtExample:delegate("input", IInput)
 
 -- This function takes the instance of the UI layer we will instantiate and returns a table of methods to merge into a UiList.
 local UiListExt = function(parent_menu)
@@ -299,39 +289,7 @@ function ListExtExample:init()
 
   -- Merge the new methods onto the list instance.
   table.merge(self.list, methods)
-
-  -- Standard input handling.
-  self.input = InputHandler:new()
-  self.input:forward_to(self.list)
-  self.input:bind_keys {
-     shift = function() self.canceled = true end
-  }
 end
-
-function ListExtExample:relayout()
-  self.width = 730
-  self.height = 430
-  self.x, self.y = Ui.params_centered(self.width, self.height)
-
-  self.win:relayout(self.x, self.y, self.width, self.height)
-  self.list:relayout(self.x + 58, self.y + 66)
-end
-
-function ListExtExample:draw()
-  self.win:draw()
-  self.list:draw()
-end
-
-function ListExtExample:update()
-  if self.list.chosen then
-    return true
-  end
-  if self.canceled then
-    return nil, "canceled"
-  end
-end
-
-return ListExtExample
 ```
 
 Remember: don't be afraid to go poking around in the source code to understand how things work internally, like the code for `UiList` - this is useful for understanding how to write new prototype methods like the ones returned by `UiListExt` in this example.
