@@ -254,7 +254,7 @@ assert(class.is_an(INamed, instance))
 
 If the instance is modified such that an interface's requirements are no longer satisfied after the initial validation from calling `new` (like setting a field to `nil` or the wrong type), then the check still will fail.
 
-# "Extending" classes
+## "Extending" classes
 
 Say you want to modify some functionality of a class, but do not want to use delegation. As an example, let's say you want to draw a putit's sprite next to every entry in a `UiList`. The standard `UiList` is drawn like so:
 
@@ -337,3 +337,6 @@ return ListExtExample
 Remember: don't be afraid to go poking around in the source code to understand how things work internally, like the code for `UiList` - this is useful for understanding how to write new prototype methods like the ones returned by `UiListExt` in this example.
 
 Note that classes "extended" in this way still count as the original class for purposes of typechecking with `class.is_an`.
+
+## Next Steps
+Proceed to [[Creating User Interfaces]].
