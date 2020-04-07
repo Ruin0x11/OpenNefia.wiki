@@ -1,6 +1,6 @@
 Events are a very important part of OpenNefia. They allow you to insert custom script behavior at certain important times during the game.
 
-# How Events Work
+## How Events Work
 
 An event is a data type in the `data` table, with ID `base.event`.
 
@@ -29,7 +29,7 @@ Here is an explanation of each parameter.
 
 Here is how to use events in the code.
 
-## Triggering Events
+### Triggering Events
 
 Events can be triggered in one of two places:
 
@@ -57,14 +57,14 @@ Here is an explanation of each argument to `Event.trigger()`/`IEventEmitter:emit
 - `event_args`: Optional. A table of arguments to pass to the event handler. The specific arguments vary depending on the event type being triggered, so you need to look at either the documentation or existing places in the code that `Event.trigger()` is being called to determine what arguments should be used. If omitted, defaults to an empty table.
 - `default_result`: Optional. The default return value of the event. If omitted, defaults to `nil`.
 
-## Registering/Unregistering Event Callbacks
+### Registering/Unregistering Event Callbacks
 
 You can register an event callback in one of two ways:
 
 - Globally, so it will be run when `Event.trigger()` or `IEventEmitter:emit()` are called
 - On an instance of a game object, so it will only be run when `:emit()` is called on that object
 
-### Globally
+#### Globally
 
 To register a global callback for an event, use `Event.register()`:
 
@@ -94,7 +94,7 @@ To unregister a callback, use `Event.unregister()`. It takes an event ID and the
 Event.unregister("my_mod.some_event", "My event callback.")
 ```
 
-### For Game Objects
+#### On Game Objects
 
 To register an event on a game object, call `object:connect_self()`.
 
@@ -114,7 +114,7 @@ One important thing to note when registering events on game objects is the list 
 
 Also, if you register an event on an item, it will be taken into account when the item is stacked with other items of the same type, so items with different sets of event callbacks will show up as separate item stacks. This also means that registering a callback on an item stack will cause the events to be preserved for all items if you separate the stack into two parts.
 
-## Debugging callbacks
+### Debugging callbacks
 
 You can print a list of the callbacks of any event in the REPL by using `Event.list()`.
 
@@ -122,10 +122,10 @@ You can print a list of the callbacks of any event in the REPL by using `Event.l
 Event.list("base.on_chara_created")
 ```
 
-# Commonly Used Events
+## Commonly Used Events
 
 The documentation for events is rather lacking at present, since the interface for each event is still unstable. Usually it helps to search through the code for instances of `Event.trigger()`/`:emit()` or `Event.register()` to see how events are triggered or used.
 
-# Next Steps
+## Next Steps
 
-Proceed to [Engine Features](Engine Features).
+Proceed to [[Engine Features]].
