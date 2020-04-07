@@ -42,7 +42,7 @@ These scripts should return a single table containing the localized data. The le
 - A function, accepting parameters to localize and returning a string.
 - A list-like table of either of the above. When localized, one of the entries will be chosen randomly.
 
-Functions in localized string lists can use a set of special helper functions depending on the current language. For example, the function `he()` in the `en` language accepts an `IChara` game object and returns the a string with the appropriate subject pronoun based on the character's gender, visibility in the map, and other variables. For more information on what helper functions are available, check the code in the directory `internal/i18n/env`. This system should help in dealing with the strange rules in various languages related to gender and quantity, in a way not possible with systems like `gettext`.
+Functions in localized string lists can use a set of special helper functions depending on the current language. For example, the function `he()` in the `en` language accepts an `IChara` game object and returns a string with the appropriate subject pronoun based on the character's gender, visibility in the map, and other variables. For more information on what helper functions are available, check the code in the directory `internal/i18n/env`. This system should help in dealing with the strange rules in various languages related to gender and quantity, in a way not possible with systems like `gettext`.
 
 ## Localizing Text in the Code
 You localize text using the `I18N` API, located at `api.I18N`. The simplest use of this API is `I18N.get()`, returning a string for a localized string key.
