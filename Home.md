@@ -2,7 +2,7 @@ Welcome to the OpenNefia wiki. This wiki will collect various bits of knowledge 
 
 If you're just getting started with the project, read [[Development Environment Setup]].
 
-Note that the information in this wiki can go out of date quickly. If you encounter any problems following the guides in the wiki, feel free to [open an issue]() and tag it with "documentation".
+Note that the information in this wiki can go out of date quickly. If you encounter any problems following the guides in the wiki, or would like to suggest improvements, feel free to [open an issue](https://github.com/Ruin0x11/OpenNefia/issues/new/choose) and tag it with "documentation".
 
 ## Topics
 
