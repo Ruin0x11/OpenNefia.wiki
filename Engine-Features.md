@@ -162,5 +162,22 @@ There is currently an early feature for adding "widgets" to the screen. This all
 
 You can see an example of this system by looking at `mod/tools/api/gui/LogWidget.lua`. This is a simple widget that prints any log messages recorded to the screen. The actual registering of the widget takes place in `mod/tools/exec/widgets.lua`
 
+## Save Data
+Mods can serialize data to the current save file using the global `save` table. This is a freeform table that stores data related to each mod, under a subtable for each one. For example, `save.base` stores data related to the `base` mod. This is so data can be easily transferred between different versions of mods and different save files.
+
+To serialize data in a mod, simply save it in `save[mod_name]`:
+
+```lua
+save.my_mod.end_of_world = World.date():hours()
+
+-- ...
+
+if save.my_mod.end_of_world <= World.date():hours() then
+   end_the_world()
+end
+```
+
+Currently there are no limits on which mods can access other mods' data.
+
 ## Next Steps
 Proceed to [[Creating User Interfaces]].
