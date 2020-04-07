@@ -35,7 +35,7 @@ For convenience, many functions for creating game objects (like `Chara.create()`
 Chara.create("elona.putit", 5, 5)
 
 -- Create a character in a different map.
-local map = InstancedMap:create(10, 10)
+local map = InstancedMap:new(10, 10)
 Chara.create("elona.putit", 5, 5, {}, map)
 ```
 
