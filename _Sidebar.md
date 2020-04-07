@@ -8,8 +8,8 @@
 - [[Creating Your First Mod]]
 - [[The Data System]]
 - [[The Event System]]
-- [[Engine Features]]
 - [[Localization]]
+- [[Engine Features]]
 - [[Object-Oriented Programming in OpenNefia]]
 - [[Creating User Interfaces]]
 
