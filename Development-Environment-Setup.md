@@ -1,12 +1,12 @@
-# Getting The Code
+## Getting The Code
 
-First, download the latest revision from [this link](), or use Git to clone the repository:
+First, use Git to clone the repository:
 
 ```
-git clone --recursive https://github.com/Ruin0x11/OpenNefia
+git clone https://github.com/Ruin0x11/OpenNefia
 ```
 
-# Editor Setup
+## Editor Setup
 
 There are two editors currently recommended for editing the source. These editors both have extensions available which allow for things like code hotloading and documentation, which are really important for iterative mod development. If you use neither of them, then VS Code is recommended.
 
@@ -19,7 +19,7 @@ For more information on how to use the editor extensions, see [Editor Extensions
 
 The following details each editor's setup.
 
-## VS Code
+### VS Code
 
 1. Launch VS Code, then go to `File > Preferences > Extensions`.
 2. Click the three dots (`...`) at the top right corner of the extensions menu and select `Install from VSIX...`.
@@ -36,15 +36,15 @@ It's also recommended to install these extensions for Lua support:
 
 Once everything is ready, use `File > Open Folder...` to open the `src` folder in the repository.
 
-## Emacs
+### Emacs
 
 Load the file `editor/emacs/open-nefia.el` in your init file, like so:
 
 ```emacs-lisp
-(load "/path/to/OpenNefia/editor/emacs/opennefia.el")
+(load "/path/to/OpenNefia/editor/emacs/open-nefia.el")
 ```
 
-# Launching the Game
+## Launching the Game
 
 If you're using the VS code extension, you can use the palette command `OpenNefia: Launch game` (<kbd>Alt</kbd>-<kbd>L</kbd>) to launch the game when the repository is opened.
 
@@ -56,6 +56,6 @@ These scripts will automatically download the 1.22 assets if necessary. After th
 
 ![](/2020-03-05 20_02_59-OpenNefia.png)
 
-# Next Steps
+## Next Steps
 
-Proceed to [Getting Familiar With The Code](Getting Familiar With The Code).
+Proceed to [[Getting Familiar With The Code]].
