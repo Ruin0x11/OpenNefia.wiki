@@ -14,4 +14,4 @@
 - [[Creating User Interfaces]]
 
 #### Appendix
-- [[How Do I...?]]
+- [[How do I...?]]
