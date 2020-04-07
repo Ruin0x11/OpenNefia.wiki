@@ -31,6 +31,7 @@ Verify everything is set by opening the palette commands popup (default <kbd>Ctr
 
 It's also recommended to install these extensions for Lua support:
 
+- [tangzx.emmylua](https://marketplace.visualstudio.com/items?itemName=tangzx.emmylua)
 - [keychain.lua](https://marketplace.visualstudio.com/items?itemName=keyring.Lua)
 - [rog2.luacheck](https://marketplace.visualstudio.com/items?itemName=rog2.luacheck)
 
