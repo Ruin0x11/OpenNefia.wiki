@@ -73,7 +73,7 @@ Note that this is a function, not a method (it does not use colon syntax).
 
 #### Metamethods
 
-Any metamethod that is supported by LuaJIT is also supported by classes, like `%%__%%tostring` or `%%__%%eq`.
+Any metamethod that is supported by LuaJIT is also supported by classes, like `__tostring` or `__eq`.
 
 ``` lua
 function MyClass:__tostring()
@@ -113,7 +113,7 @@ print(parent.my_value) -- prints 42
 parent:child_method() -- prints "Calling the child's method"
 ```
 
-Note however that if both the parent and the child contain the same named field, the parent's field is used instead. (This is due to the fact that delegation uses the `%%__%%index` metamethod.)
+Note however that if both the parent and the child contain the same named field, the parent's field is used instead. (This is due to the fact that delegation uses the `__index` metamethod.)
 
 ``` lua
 local Child = class.class("Child")
