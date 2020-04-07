@@ -85,7 +85,7 @@ Next, try to set the player's `fov` normally:
 Chara.player().fov = 5
 ```
 
-Notice that nothing changes. That's because you've previously set a temporary value for "fov" using `:mod()`, so the temporary value overrides the normal, unmodified one. For the purpose of terminology, regular table access/assignment changes the "base" value. In this case the base value for `fov` is now `5`, and the temporary value is `100`. Which one of the two is set determines the value that `:calc()` will return:
+Notice that nothing changes. That's because you've previously set a temporary value for `fov` using `:mod()`, so the temporary value overrides the normal, unmodified one. For the purpose of terminology, regular table access/assignment changes the "base" value. In this case the base value for `fov` is now `5`, and the temporary value is `100`. Which one of the two is set determines the value that `:calc()` will return:
 
   * If both a temporary and base value are set, the temporary value is returned.
   * If a temporary value is not set, the base value is returned, if any.
