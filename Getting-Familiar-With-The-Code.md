@@ -16,9 +16,9 @@ The game's main code is in the [`src/`](https://github.com/Ruin0x11/OpenNefia/bl
 
 [`mod/`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/) contains mods. Each folder in `mod/` is named after the identifier of the mod, and contains Lua scripts and assets. More information about the structure of mods will be detailed in the section [[Creating Your First Mod]]. Three very important mods here are `base`, `elona_sys` and `elona`.
 
-- `base` contains a few definitions for keybindings, shaders, and a large portion of the localized text inside the `mod/base/locale/` folder.
-- `elona_sys` is intended to contain reusable features that have no real dependency on content added by `elona` like specific types of magic. This includes map loading and dialog windows.
-- `elona` contains all the definitions for Elona's characters, items, and other things, as well as some APIs with dependencies on these definitions. For example, the dungeon generation algorithm has dependencies on map features added in `mod/elona/data/feat.lua` since it can generate breakable pots, so the map generator for dungeons resides in `elona`.
+- [`base`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/base/) contains a few definitions for keybindings, shaders, and a large portion of the localized text inside the `mod/base/locale/` folder.
+- [`elona_sys`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/elona_sys/) is intended to contain reusable features that have no real dependency on content added by `elona` like specific types of magic. This includes map loading and dialog windows.
+- [`elona`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/elona/) contains all the definitions for Elona's characters, items, and other things, as well as some APIs with dependencies on these definitions. For example, the dungeon generation algorithm has dependencies on map features added in `mod/elona/data/feat.lua` since it can generate breakable pots, so the map generator for dungeons resides in `elona`.
 
 Personally I believe the `elona_sys`/`elona` split might cause more confusion than it's worth. It was partly done to ensure that enough functionality from vanilla Elona could be placed in mods without becoming entangled in base game logic, as a sort of test of the modding system's modularity. However, a large chunk of this base game logic is implemented in the base API and has unwanted dependencies on the `elona` mod anyway, so that has to be resolved at some point.
 
