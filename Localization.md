@@ -24,14 +24,14 @@ return {
       cancel = "Cancel",
     }
 
-    -- randomly chosen
-    sounds = { "*clink*", "*smash*", "*thud*" },  
-
     -- parameterized string
     prompt = function(_1, _2) 
       return ("%s %s looking for %s.")
         :format(he(_1), is(_1), itemname(_2))
     end,
+
+    -- randomly chosen
+    sounds = { "*clink*", "*smash*", "*thud*" },
   }
 }
 ```
