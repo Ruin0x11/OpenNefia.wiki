@@ -141,6 +141,8 @@ Any draw layer that can receive input implements the `IUiLayer` interface. This 
 ```lua
 local prompt = Prompt:new({"Yes", "No"})
 local choice, canceled = prompt:query()
+
+if canceled then return end
 if choice.index == 1 then
    Gui.mes("You picked 'Yes'.")
 end
