@@ -12,6 +12,3 @@
 - [[Object-Oriented Programming in OpenNefia]]
 - [[Engine Features]]
 - [[Creating User Interfaces]]
-
-#### Appendix
-- [[How do I...?]]
