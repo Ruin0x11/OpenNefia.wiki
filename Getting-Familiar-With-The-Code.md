@@ -22,7 +22,7 @@ The game's main code is in the [`src/`](https://github.com/Ruin0x11/OpenNefia/bl
 
 Personally I believe the `elona_sys`/`elona` split might cause more confusion than it's worth. It was partly done to ensure that enough functionality from vanilla Elona could be placed in mods without becoming entangled in base game logic, as a sort of test of the modding system's modularity. However, a large chunk of this base game logic is implemented in the base API and has unwanted dependencies on the `elona` mod anyway, so that has to be resolved at some point.
 
-Less important but still useful is the `tools` mod. It contains [`mod/tools/api/Tools.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/tools/api/Tools.lua), where various personal functions for debugging are shoved into. It also has a few user interface features for introspecting things. A few of the features this mod provides are detailed in a later section.
+Less important but still useful is the [`tools`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/tools/) mod. It contains [`mod/tools/api/Tools.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/mod/tools/api/Tools.lua), where various personal functions for debugging are shoved into. It also has a few user interface features for introspecting things. A few of the features this mod provides are detailed in a later section.
 
 ## Global Variables
 Global variables are heavily restricted in OpenNefia's source. If you attempt to define or access an unknown global variable, the game will throw an error. This is to prevent unwanted mutation of global state, a pervasive problem in the original source code of Elona 1.22.
