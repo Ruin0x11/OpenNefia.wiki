@@ -1,10 +1,10 @@
-[**Main Page**](Main Page)
+[**Home**](Home)
 
-Development Setup
+#### Development Setup
 - [[Development Environment Setup]]
 - [[Getting Familiar With The Code]]
 
-Mod Tutorial
+#### Mod Tutorial
 - [[Creating Your First Mod]]
 - [[The Data System]]
 - [[The Event System]]
@@ -13,5 +13,5 @@ Mod Tutorial
 - [[Object-Oriented Programming in OpenNefia]]
 - [[Creating User Interfaces]]
 
-Appendix
+#### Appendix
 - [[How Do I...?]]
