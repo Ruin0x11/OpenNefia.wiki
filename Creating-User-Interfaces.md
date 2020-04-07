@@ -1,9 +1,9 @@
 OpenNefia allows you to create new user interfaces. This page will walk you through how to do this and some common pitfalls.
 
-# Creating a Menu
-Let's create a new UI menu, using OpenNefia's interactive programming features. You should be familiar with the [Object-Oriented Programming](/elona/next/dev/oop) overview, so please read it first if you haven't done so.
+## Creating a Menu
+Let's create a new UI menu, using OpenNefia's interactive programming features. You should be familiar with the [Object-Oriented Programming](Object-Oriented-Programming-in-OpenNefia) overview, so please read it first if you haven't done so.
 
-First, start OpenNefia. What we will do is write the code for our UI menu and load it into the game at runtime, then see the changes we've made instantly.
+First, start OpenNefia and quickstart the game. What we will do is write the code for our UI menu and load it into the game at runtime, then see the changes we've made instantly.
 
 Create a new mod manifest and save it in `src/mod/ui_example`:
 
@@ -48,13 +48,13 @@ What's going on here?
 4.  We've added the `relayout()`, `draw()`, and `update()` methods, which are required for classes implementing `IUiLayer`.
 5.  At the end of the file we make sure to return the `MyMenu` table that `class.class` created for us, so we can `require("mod.ui_example.api.MyMenu")` later.
 
-## :init()
+### :init()
 
-## :relayout(x, y, width, height)
+### :relayout(x, y, width, height)
 
-## :draw()
+### :draw()
 
-## :update(dt)
+### :update(dt)
 
 However, we haven't satisfied `IUiLayer`'s requirements yet. If you check the source of `IUiLayer` under `src/mod/elona_sys/api/gui/IUiLayer.lua`, you'll see that it requires the `IDrawable` and `IInput` interfaces. `IDrawable` is satisfied since we added `draw()` and `update()` methods. To satisfy `IInput`, we'll create a new instance of an `InputHandler` and tell our menu to delegate all keyboard and mouse input to it.
 
