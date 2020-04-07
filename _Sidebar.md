@@ -9,8 +9,8 @@
 - [[The Data System]]
 - [[The Event System]]
 - [[Localization]]
-- [[Engine Features]]
 - [[Object-Oriented Programming in OpenNefia]]
+- [[Engine Features]]
 - [[Creating User Interfaces]]
 
 #### Appendix
