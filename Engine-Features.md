@@ -117,7 +117,7 @@ Remember that to access a temporary value, you must call `:calc("some_value")` i
 self.map:calc_screen_sight(player.x, player.y, player:calc("fov") or 15)
 ```
 
-As a result it is the developer's responsibility to use `:calc()` when appropriate. If a regular table access is used instead of calling `:calc()`, then temporary values will *not* be used. This may be unintended if you want the property to changed based on things like buffs or traits.
+As a result it is the developer's responsibility to use `:calc()` when appropriate. If a regular table access like `player.fov` is used instead of calling `player:calc("fov")`, then temporary values will *not* be used. This may be unintended if you want the property to changed based on things like buffs or traits.
 
 The temporary values system was designed this way to reduce the amount of "magic" involved when trying to access a variable. Making temporary value access seamless by setting the `__index` metamethod on each game object led to too much confusion as to when a temporary value or a base value was being used. Also, this would ultimately mean you'd have to call a hypothetical function like `:base()` to get the "real", non-temporary value stored on the object anyways. To reduce confusion and make everything consistent, this means making `:calc("fov")` signify that temporary values apply, whereas property access like `player.fov` means the same thing it ought to mean in standard Lua - a plain table access.
 
