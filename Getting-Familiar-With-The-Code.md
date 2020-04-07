@@ -42,7 +42,7 @@ Additionally, there is a separate set of globals available in mod environments o
 - A modified version of `loadstring` that uses the mod's environment instead of the global one.
 - The globals `inspect`, `fun`, `class`, `pause` and `help`.
 
-Also, mod environments do not have access to dangerous functions/libraries like `ffi` or most of `debug`. This is done on a whitelist basis. The list of allowed globals in mod environments is defined in `internal/env.lua` as `SANDBOX_GLOBALS`.
+Also, mod environments do not have access to dangerous functions/libraries like `ffi` or most of `debug`. This is done on a whitelist basis. The list of allowed globals in mod environments is defined in [`internal/env.lua`](https://github.com/Ruin0x11/OpenNefia/blob/master/src/internal/env.lua) as `SANDBOX_GLOBALS`.
 
 ## How Code Is Organized
 In order for useful features like code hotloading to work, OpenNefia imposes stricter conventions on how Lua scripts are loaded using `require`:
