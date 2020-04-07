@@ -2,7 +2,7 @@ This page will walk you through how to create a new mod and some of the fundamen
 
 This page will assume you're using VS Code as your editor.
 
-# Folder Structure
+## Folder Structure
 
 Mods are located under `src/mod` in the code repository. Each folder inside it is named after a mod's identifier and contains these files:
 
@@ -31,7 +31,7 @@ Note that besides `mod.lua` and `init.lua` there is currently no other requireme
 
 Here are the details of `mod.lua` and `init.lua`.
 
-## mod.lua
+### mod.lua
 
 The contents of `mod.lua` should look like this:
 
@@ -53,11 +53,11 @@ return {
 
 `dependencies` lists the mod's dependencies. It is a table where each key is a.mod identifier and each value is a.version specifier. The version specifier is currently unimplemented so this table is only used for running the `init.lua` script of each mod in the correct order. If you use content from another mod be sure to add its identifier here to prevent errors.
 
-## init.lua
+### init.lua
 
 This file is optional. Before the game is loaded this file will be executed at startup in an order dependent on each mod's dependencies - this file will only be executed once all dependent mods' `init.lua` have finished executing.
 
-# A simple example
+## A simple example
 
 Let's create a new mod from scratch. First start the game and reach the title screen, then press <kbd>F3</kbd> to start the game in "quickstart" mode. This will bring you straight to a blank map.
 
@@ -235,6 +235,5 @@ You can also view documentation like this using the editor extension. Call the p
 
 For the curious, the actual implementation of `help()` is in `api.Doc` as `Doc.help()`. The help strings for each individual field can be found in `internal/data/schemas.lua`.
 
-# Next Steps
-
-Proceed to [The Data System](The Data System).
+## Next Steps
+Proceed to [[The Data System]].
