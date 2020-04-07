@@ -160,5 +160,5 @@ There is currently an early feature for adding "widgets" to the screen. This all
 
 You can see an example of this system by looking at `mod/tools/api/gui/LogWidget.lua`. This is a simple widget that prints any log messages recorded to the screen. The actual registering of the widget takes place in `mod/tools/exec/widgets.lua`
 
-# Next Steps
+## Next Steps
 Proceed to [[Localization]].
