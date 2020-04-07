@@ -25,7 +25,7 @@ Here is an explanation of each parameter.
 
 *Note* that if no result or `nil` is returned from a callback function, the overall `result` will remain unchanged. This is to avoid confusion when a callback function does not explicitly return a value, which causes the value returned from it to become `nil`. This would lead to unexpected behavior when the `result` would become `nil` despite not returning anything from the function.
 
-# Using Events
+## Using Events
 
 Here is how to use events in the code.
 
