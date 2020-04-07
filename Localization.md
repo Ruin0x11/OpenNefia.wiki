@@ -22,7 +22,7 @@ return {
       name = "My Menu",
       ok = "Ok",
       cancel = "Cancel",
-    }
+    },
 
     -- parameterized string
     prompt = function(_1, _2) 
