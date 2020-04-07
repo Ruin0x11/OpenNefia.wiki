@@ -51,7 +51,7 @@ You localize text using the `I18N` API, located at `api.I18N`. The simplest use 
 local I18N = require("api.I18N")
 
 local text = I18N.get("ui.menu.name")
-Gui.mes(text)
+Gui.mes(text) -- "My Menu"
 ```
 
 The locale key passed to `I18N.get()` corresponds to the nested table value defined in the locale file. If the specified key does not exist, a string containing the missing key as an error message is returned instead.
@@ -72,7 +72,7 @@ local player = Chara.player()
 local item = Item.create("elona.putitoro")
 
 local text = I18N.get("ui.prompt", player, item)
-Gui.mes(text)
+Gui.mes(text) -- "You are looking for a putitoro."
 ```
 
 ## Next Steps
