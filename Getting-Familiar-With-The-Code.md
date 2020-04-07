@@ -35,9 +35,9 @@ For user convenience, however, there is a limited set of globals accessible thro
 - The [standard library](https://www.lua.org/manual/5.1/#index) of Lua 5.1.
 - `inspect`: The library [kikito/inspect.lua](https://github.com/kikito/inspect.lua).
 - `fun`: A modified version of the library [luafun/luafun](https://github.com/luafun/luafun).
-- `class`: Interface to an OOP system, which is a heavily modified version of [30log](https://github.com/Yonaba/30log). Details about this system can be found in [Object-Oriented Programming in OpenNefia](Object-Oriented Programming in OpenNefia).
-- `pause()`: A function which pauses the game's execution and starts a REPL, like a debug breakpoint. Details can be found in [Understanding Engine Features](Understanding Engine Features).
-- `help(thing)`: A function for looking up in-game documentation.  Details can be found in [Understanding Engine Features](Understanding Engine Features).
+- `class`: Interface to an OOP system, which is a heavily modified version of [30log](https://github.com/Yonaba/30log). Details about this system can be found in [[Object-Oriented Programming in OpenNefia]].
+- `pause()`: A function which pauses the game's execution and starts a REPL, like a debug breakpoint. Details can be found in [[Engine Features]].
+- `help(thing)`: A function for looking up in-game documentation.
 
 Additionally, there is a separate set of globals available in mod environments only. These are set using `env.setup_sandbox` inside `internal/env.lua`.
 
