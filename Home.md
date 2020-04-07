@@ -15,8 +15,8 @@ Note that the information in this wiki can go out of date quickly. If you encoun
 - [[The Data System]]
 - [[The Event System]]
 - [[Localization]]
-- [[Engine Features]]
 - [[Object-Oriented Programming in OpenNefia]]
+- [[Engine Features]]
 - [[Creating User Interfaces]]
 
 ### Appendix
