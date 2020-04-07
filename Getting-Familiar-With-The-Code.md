@@ -1,6 +1,6 @@
 This page will walk you through the structure of OpenNefia's source repository.
 
-# Files and Folders
+## Files and Folders
 
 The game's main code is in the `src/` folder. All the files and folders referenced in *Source Code* below are contained in `src/`. `src/` is also the "root" of the game files as used by LÖVE, so any time the game is run it must use `src/` as the working directory.
 
@@ -8,9 +8,9 @@ The game's main code is in the `src/` folder. All the files and folders referenc
 
 **Note:** If you're using a Unix-like OS you'll have to install these libraries with `luarocks` and your system's package manager instead, but this shouldn't be too hard. `lib/` is mainly provided for Windows users to not have to mess around with compiled dependencies.
 
-## Source Code
+### Source Code
 
-`api/` is where the base public API that all mods can use. It contains various individual APIs for creating characters, maps, and other things, generating random numbers, drawing to the screen. logging, and more. To find documentation for the APIs exposed by the files here, see the [full API reference](). The following tutorials will describe the usage of some of the more important APIs, but if you're curious you can look in the API reference or source code for even more information.
+`api/` is where the base public API that all mods can use. It contains various individual APIs for creating characters, maps, and other things, generating random numbers, drawing to the screen. logging, and more. The following tutorials will describe the usage of some of the more important APIs, but if you're curious you can look in the source code for more information.
 
 `ext/` contains modifications to the Lua standard library. For example, `ext/table.lua` modifies the `table` API.
 
@@ -26,7 +26,7 @@ Personally I believe the `elona_sys`/`elona` split might cause more confusion th
 
 Less important but still useful is the `tools` mod. It contains `mod/tools/api/Tools.lua`, where various functions for debugging things are shoved into. It also has a few user interface features for introspecting things. A few of the features this mod provides are detailed in a later section.
 
-# Global Variables
+## Global Variables
 
 Global variables are heavily restricted in OpenNefia's source. If you attempt to define or access an unknown global variable, the game will throw an error. This is to prevent unwanted mutation of global state, a pervasive problem in the original source code of Elona 1.22.
 
@@ -47,7 +47,7 @@ Additionally, there is a separate set of globals available in mod environments o
 
 Also, mod environments do not have access to dangerous functions/libraries like `ffi` or most of `debug`. This is done on a whitelist basis. The list of allowed globals in mod environments is defined in `internal/env.lua` as `SANDBOX_GLOBALS`.
 
-# How Code Is Organized
+## How Code Is Organized
 
 In order for useful features like code hotloading to work, OpenNefia imposes stricter conventions on how Lua scripts are loaded using `require`:
 
@@ -69,8 +69,8 @@ You can then use this API by calling `local NeatPutits = require("mod.neat_putit
 
 This convention also helps discoverability and keeping things consistent.
 
-# Next Steps
+## Next Steps
 
-Proceed to [Creating Your First Mod](Creating Your First Mod).
+Proceed to [[Creating Your First Mod]].
 
-For even more detail about the structure of the code, see [Source Structure](Source Structure). This is just a personal memo of the files I end up visiting frequently when changing things. It could be useful for getting to know the important parts of the source code.
+For even more detail about the structure of the code, see [[Source Structure]]. This is just a personal memo of the files I end up visiting frequently when changing things. It could be useful for getting to know the important parts of the source code.
