@@ -180,7 +180,7 @@ The internals of UI layers are covered in considerably more detail in
 
 Additionally, the map renderer contains its own set of draw layers, where the main logic for drawing map objects on the screen is contained. In the codebase, these are found under [`internal/layer/`](https://github.com/Ruin0x11/OpenNefia/tree/master/src/internal/layer/).
 
-There is currently a very early interface to add custom draw layers to the map renderer, but it is subject to a lot of change. This is used in a test mod for showing damage popups.
+There is currently a very early interface to add custom draw layers to the map renderer, but it is subject to a lot of change. This is used in a test mod, [`damage_popups`](https://github.com/Ruin0x11/OpenNefia/tree/master/src/mod/damage_popups), for showing damage popups.
 
 ## UI Widgets
 There is currently an early feature for adding "widgets" to the screen. This allows you to do things like display logs or status bars in an extensible manner. All the HUD components of the original Elona, like the clock and message window, are supported by this system. The idea is that mods should be able to add new HUD elements and rearrange things programatically without the need for hardcoding things.
