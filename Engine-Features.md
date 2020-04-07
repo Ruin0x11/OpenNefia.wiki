@@ -124,7 +124,7 @@ The temporary values system was designed this way to reduce the amount of "magic
 ## Error Handling
 When an uncaught error is thrown somewhere in the code, OpenNefia will attempt to print the error message and stack traceback in the game window.
 
-This is normal, and in some cases you can resume game execution by pressing <kbd>Enter</kbd> without the need to restart the engine. Additionally, if you hotload any code while this message is displayed, the engine will claer it and resume executing. This can be quite useful if you make a minor mistake and want to fix the code interactively, and somewhat reduces the pain of breaking things.
+This is normal, and in some cases you can resume game execution by pressing <kbd>Enter</kbd> without the need to restart the engine. Additionally, if you hotload any code while this message is displayed, the engine will clear it and resume executing. This can be quite useful if you make a minor mistake and want to fix the code interactively, and somewhat reduces the pain of breaking things.
 
 Of course, support for this is flaky, and there still is much room for improvement. Even so, only being able to catch errors like this on the occasion can still save a lot of time that would have been spent restarting the engine from scratch.
 
