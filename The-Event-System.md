@@ -76,7 +76,7 @@ Event.register(event_id, name, callback, opts)
 - `name`: A uniquely identifying name for the callback. This can be as long as you want, so you can include a description of what the event does also. No two names can collide for a single event ID.
 - `callback`: An event callback function, as described above.
 - `opts`: Optional. A table of extra parameters for the event's registration.
-  + `priority`: The callback's priority. Lower priority callbacks get called first. Defaults to 200000.
+  + `priority`: The callback's priority. Lower priority callbacks get called first. Defaults to `200000`.
 
 Here is an example of how to use `Event.register()`.
 
