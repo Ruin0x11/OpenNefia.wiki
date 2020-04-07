@@ -5,7 +5,7 @@ The `data` table is a global available in all mod environments. It stores the de
 Open the REPL and enter this code:
 
 ```lua
-> data["base.chara"]["elona.putit"]
+data["base.chara"]["elona.putit"]
 ```
 
 A table will be printed to the REPL. This is the definition for this character. The first index is for the data type, the second is for the ID. This corresponds to the `_type` and `_id` fields of each entry. The usage of each data type is specific to the code that operates on them; this merely provides a way to store many data entries that all contain the same fields.
@@ -13,19 +13,19 @@ A table will be printed to the REPL. This is the definition for this character. 
 A very useful feature is the `iter()` method for the table returned by the first index. Try running the following code:
 
 ```lua
-> data["base.chara"]:iter():length()
+data["base.chara"]:iter():length()
 ```
 
 This prints out the total number of data entries of `base.chara`. A common use of this function is to retrieve the list of all IDs of known data entries, like so:
 
 ```lua
-> data["base.chara"]:iter():extract("_id")
+data["base.chara"]:iter():extract("_id")
 ```
 
 This returns an iterator returning each entry's ID. To make this into a list-like table, call `:to_list()` on the resulting iterator:
 
 ```lua
-> data["base.chara"]:iter():extract("_id"):to_list()
+data["base.chara"]:iter():extract("_id"):to_list()
 ```
 
 ## Adding new data
