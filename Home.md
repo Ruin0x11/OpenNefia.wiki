@@ -9,6 +9,7 @@ Note that the information in this wiki can go out of date quickly. If you encoun
 ### Development Setup
 - [[Development Environment Setup]]
 - [[Getting Familiar With The Code]]
+  + [[Source Structure]]
 
 ### Mod Tutorial
 - [[Creating Your First Mod]]
