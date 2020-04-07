@@ -1,6 +1,6 @@
 The `data` table is a global available in all mod environments. It stores the definitions of nearly everything in the game.
 
-# Usage
+## Usage
 
 Open the REPL and enter this code:
 
@@ -28,7 +28,7 @@ This returns an iterator returning each entry's ID. To make this into a list-lik
 > data["base.chara"]:iter():extract("_id"):to_list()
 ```
 
-# Adding new data
+## Adding new data
 
 Here is how to add new entries in the `data` table from within mods.
 
@@ -48,7 +48,7 @@ data:add {
 
 The other fields that must be added depend on the `_type` of the entry. To make it easier to enter them all, you can use the editor extension to automatically insert a template with the required fields filled out. The palette command for this in VS Code is `OpenNefia: Insert template`.
 
-# Adding new data types
+## Adding new data types
 
 Less commonly needed is the ability to create new data types. For example, Elona+ features an evolution system. A mod implementing this system might want to allow other modders to add new evolutions at a later time. To do this, create a new type to hold the evolution data. Then, other modders can use `data:add()` to add new evolution types.
 
@@ -79,6 +79,5 @@ Y offset of the sprite in pixels.
 
 The idea is that you should be able to use the defaults provided when creating a new entry from a template without any errors, so be sure to test out adding new entries from the template this provides.
 
-# Next Steps
-
-Proceed to [The Event System](The Event System).
+## Next Steps
+Proceed to [[The Event System]].
