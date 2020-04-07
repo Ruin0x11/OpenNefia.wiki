@@ -188,11 +188,11 @@ Mods can serialize data to the current save file using the global `save` table. 
 To serialize data in a mod, simply save it in `save[mod_name]`:
 
 ```lua
-save.my_mod.end_of_world = World.date():hours()
+save.my_mod.end_of_the_world = World.date():hours()
 
 -- ...
 
-if save.my_mod.end_of_world <= World.date():hours() then
+if save.my_mod.end_of_the_world <= World.date():hours() then
    end_the_world()
 end
 ```
