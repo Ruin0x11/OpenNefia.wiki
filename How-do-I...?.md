@@ -17,3 +17,5 @@ data:add {
    }
 }
 ```
+
+This event will have an `_id` of `<mod_id>.my_event_type`.
