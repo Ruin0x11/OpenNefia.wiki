@@ -27,7 +27,7 @@ The following details each editor's setup.
 
 Verify everything is set by opening the palette commands popup (default <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and searching for `OpenNefia`, to see if the newly added commands appear.
 
-![](/2020-03-05 20_05_38.png)
+![]((images/2020-04-16 17_54_21-Greenshot.png)
 
 It's also recommended to install these extensions for Lua support:
 
@@ -47,13 +47,13 @@ Load the file `editor/emacs/open-nefia.el` in your init file, like so:
 
 ## Launching the Game
 
-If you're using the VS code extension, you can use the palette command `OpenNefia: Launch game` (<kbd>Alt</kbd>-<kbd>L</kbd>) to launch the game when the repository (`OpenNefia/src`) is opened.
-
-Otherwise, if you're using Windows, run the `OpenNefia.bat` script. If you're using a Unix-like OS, run the `OpenNefia` script.
+If you're using Windows, run the `OpenNefia.bat` script. If you're using a Unix-like OS, run the `OpenNefia` script.
 
 These scripts will automatically download the 1.22 assets if necessary. After the startup process finishes, you should see the title screen.
 
-![](/2020-03-05 20_02_59-OpenNefia.png)
+![](images/2020-04-16 17_58_00-OpenNefia.png)
+
+If you're using the VS code extension, you can use the palette command `OpenNefia: Launch game` (<kbd>Alt</kbd>-<kbd>L</kbd>) after you've run the above script for the first time to launch the game when the repository (`OpenNefia/src`) is opened.
 
 ## Next Steps
 
