@@ -47,11 +47,9 @@ Load the file `editor/emacs/open-nefia.el` in your init file, like so:
 
 ## Launching the Game
 
-If you're using the VS code extension, you can use the palette command `OpenNefia: Launch game` (<kbd>Alt</kbd>-<kbd>L</kbd>) to launch the game when the repository is opened.
+If you're using the VS code extension, you can use the palette command `OpenNefia: Launch game` (<kbd>Alt</kbd>-<kbd>L</kbd>) to launch the game when the repository (`OpenNefia/src`) is opened.
 
-If you're using Windows, run the `OpenNefia.bat` script.
-
-If you're using a Unix-like OS, run the `OpenNefia` script.
+Otherwise, if you're using Windows, run the `OpenNefia.bat` script. If you're using a Unix-like OS, run the `OpenNefia` script.
 
 These scripts will automatically download the 1.22 assets if necessary. After the startup process finishes, you should see the title screen.
 
