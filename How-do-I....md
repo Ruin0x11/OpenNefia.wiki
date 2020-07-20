@@ -51,7 +51,6 @@ Then call `Input.query_item()` to retrieve the item.
 
 ```lua
 local result, canceled = Input.query_item(Chara.player(), "my_mod.my_inv_filter")
-
 if canceled then
    return
 end
