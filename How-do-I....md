@@ -72,7 +72,7 @@ Here are the different types of sprite batches you can create this way.
 - `"chip"`: Character, item, and feat sprites.
 - `"portrait"`: Portraits.
 
-Then, add the sprites you want to draw. For a `"tile"` batch, you pass in the ID of a `base.map_tile` entry. For "`chip`", pass in a `base.chip` ID, and for portraits, pass in a `base.portrait` ID.
+Then, add the sprites you want to draw. For a `"tile"` batch, you pass in the ID of a `base.map_tile` entry. For `"chip"`, pass in a `base.chip` ID, and for `"portrait"`, pass in a `base.portrait` ID.
 
 ```lua
 batch:add("elona.chara_putit", x, y, self.tile_width, self.tile_height)
