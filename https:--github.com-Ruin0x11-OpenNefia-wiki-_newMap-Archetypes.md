@@ -364,7 +364,7 @@ So with all this in place, let's say I wanted to make that putit dungeon, which 
 local function generate_floor(floor)
    local map = PutitParadise.generate_putit_shaped_map(floor)
    map:set_archetype("my_mod.putit_paradise")
-   return amp
+   return map
 end
 
 data:add {
