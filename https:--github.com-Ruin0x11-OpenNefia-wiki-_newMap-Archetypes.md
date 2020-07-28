@@ -57,7 +57,7 @@ local map = Area.load_starting_map(entrance)
 local success, err = Map.travel_to(map)
 ```
 
-This creates a dungeon with all the floors pregenerated. But this isn't how vanilla actually generates dungeons. What it actually does is it keeps the current dungeon floor as a global, `gLevel`, and only generates a map when moving between stairs based on this current floor. It starts you off on the area's `areaMinLevel` property when entering a dungeon, unless the metadata on the stairs feat declares a specific floor. Incrementing the floor count means to go deeper, decrementing means to go towards the surface. The deepest floor is defined as `areaMaxLevel`, and no down stairs are generated on that floor. When a dungeon floor is generated it creates a new down stair which will trigger incrementing logic. When traveling down this stair, if the map is not found on disk, or `mCanSave` is `false` (puppy cave), it is regenerated, else it is loaded.
+This creates a dungeon with all the floors pregenerated. But this isn't how vanilla actually generates dungeons. What it actually does is it keeps the current dungeon floor as a global, `gLevel`, and only generates a map when moving between stairs based on this current floor. It starts you off on the area's `areaMinLevel` property when entering a dungeon, unless the metadata on the stairs feat declares a specific floor. Incrementing the floor count means to go deeper, decrementing means to go towards the surface. The deepest floor is defined as `areaMaxLevel`, and no down stairs are genlowererated on that floor. When a dungeon floor is generated it creates a new down stair which will trigger incrementing logic. When traveling down this stair, if the map is not found on disk, or `mCanSave` is `false` (puppy cave), it is regenerated, else it is loaded.
 
 What this means is that we need some additional logic for generating a floor on entering a map based on a stair or entrance. So how do we define what kind of map gets generated? Vanilla just uses simples piece of hardcoded logic: if the map ID is `areaRandDungeon` or some other ID that is supposed to "act like" a dungeon, like the Tower of Fire, generate a dungeon floor. This is messy since it relies on a ton of global variables and special-case hackery to specify which kinds of floors should be generated. I'm pretty sure this won't scale if we suddenly want a dungeon that generates nothing but floors in the shape of putits.
 
@@ -107,7 +107,7 @@ So now the question becomes: as someone traveling into a dungeon, how does gener
 
 To be honest, I think the way it was in vanilla was decent enough. One single integer, incremented when you travel down stairs, decremented when you travel up. We could customize this by configuring the stairs also, like if you wanted to invert the direction. Since the dungeon floor number is no longer tied directly to the map's difficulty, we won't have to worry about the significance of the number itself.
 
-So now we need a way of getting the current dungeon floor and updating the area, as we travel down the stairs.
+So now we need a way of getting the current dungeon floor and updating the area as we travel down the stairs.
 
 ```lua
 local next_floor = Area.current_floor() + self.floor_delta
