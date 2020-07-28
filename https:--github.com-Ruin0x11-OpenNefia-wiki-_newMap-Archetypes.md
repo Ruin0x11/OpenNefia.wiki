@@ -95,7 +95,7 @@ data:add {
 area.floor_generator = "my_mod.my_neat_dungeon"
 ```
 
-`generate_floor()` *must* return a map, so we can just pass in a floor number and guarantee that we can get back something valid from it. Anything else is user error. This allows us to not have to worry about an area missing the blueprints for a specific floor and can just keep going until we reach the deepest level.
+Seems pretty simple. `generate_floor()` *must* return a map, so we can just pass in a floor number and guarantee that we can get back something valid from it. Anything else is user error. This allows us to not have to worry about an area missing the blueprints for a specific floor and can just keep going until we reach the deepest level.
 
 This is also simpler than vanilla's dungeon creation logic, in that you could build vanilla's dungeon picking algorithms on top of this system. But this way you could *also* have a dungeon with nothing but wide open floors filled to the brim with kamikaze yeeks, if that's your thing.
 
