@@ -72,7 +72,7 @@ local area = {
 
 I'm not sure this is a good idea, because ideally you'd be able to just pass in a function that generates the map for you on each floor. But this has to get serialized, so no functions. So that means that logic has to be moved into a data definition.
 
-But, you know, why not aggregate everything into a single "area generator" function, which takes a dungeon floor and returns a map? That means less IDs to keep track of.
+But, you know, why not just aggregate everything into a single "area generator" function, which takes a dungeon floor and returns a map? That means less IDs to keep track of.
 
 ```lua
 local function generate_floor(floor)
@@ -95,7 +95,7 @@ data:add {
 area.floor_generator = "my_mod.my_neat_dungeon"
 ```
 
-Seems pretty simple. `generate_floor()` *must* return a map, so we can just pass in a floor number and guarantee that we can get back something valid from it. Anything else is user error. This allows us to not have to worry about an area missing the blueprints for a specific floor and can just keep going until we reach the deepest level.
+Seems pretty simple. `on_generate_floor` *must* return a map, so we can just pass in a floor number and guarantee that we can get back something valid from it. Anything else is user error. This allows us to not have to worry about an area missing the blueprints for a specific floor and can just keep going until we reach the deepest level.
 
 This is also simpler than vanilla's dungeon creation logic, in that you could build vanilla's dungeon picking algorithms on top of this system. But this way you could *also* have a dungeon with nothing but wide open floors filled to the brim with kamikaze yeeks, if that's your thing.
 
