@@ -150,7 +150,7 @@ Map.set_map(main_hub)
 main_hub:take_object(player, 10, 10)
 ```
 
-This should be the bare minimum amount of code it takes to accomplish this. At this point everything should be completely serializable.
+This should be the bare minimum amount of code it takes to accomplish this. At this point everything should be completely playable and serializable.
 
 ## Map archetypes.
 
