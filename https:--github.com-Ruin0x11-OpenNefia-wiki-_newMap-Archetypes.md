@@ -362,7 +362,9 @@ So with all this in place, let's say I wanted to make that putit dungeon, which 
 
 ```lua
 local function generate_floor(floor)
-   return PutitParadise.generate_putit_shaped_map(floor)
+   local map = PutitParadise.generate_putit_shaped_map(floor)
+   map:set_archetype("my_mod.putit_paradise")
+   return amp
 end
 
 data:add {
@@ -386,7 +388,6 @@ data:add {
    _type = "base.unique_area",
    _id = "putit_paradise"
    
-   archetype = "my_mod.putit_paradise",
    area_generator = "my_mod.putit_paradise",
    image = "elona.feat_area_castle",
 
