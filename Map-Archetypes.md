@@ -34,7 +34,7 @@ end
 area.image = "elona.feat_area_castle"
 ```
 
-Then we register this area globally. This will be kept track of with a monotonically increasing integer UID.
+Then we need to register this area globally. This will be kept track of with a monotonically increasing integer UID.
 
 ```lua
 local uid = Area.register(area)
