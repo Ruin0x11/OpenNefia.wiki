@@ -34,7 +34,7 @@ end
 area.image = "elona.feat_area_castle"
 ```
 
-Then we register this area globally. This will be kept track of with a monotonically increasing integer UID.
+Then we need to register this area globally. This will be kept track of with a monotonically increasing integer UID.
 
 ```lua
 local uid = Area.register(area)
@@ -59,7 +59,7 @@ local success, err = Map.travel_to(map)
 
 This creates a dungeon with all the floors pregenerated. But this isn't how vanilla actually generates dungeons. What it actually does is it keeps the current dungeon floor as a global, `gLevel`, and only generates a map when moving between stairs based on this current floor. It starts you off on the area's `areaMinLevel` property when entering a dungeon, unless the metadata on the stairs feat declares a specific floor. Incrementing the floor count means to go deeper, decrementing means to go towards the surface. The deepest floor is defined as `areaMaxLevel`, and no down stairs are generated on that floor. When a dungeon floor is generated it creates a new down stair which will trigger incrementing logic. When traveling down this stair, if the map is not found on disk, or `mCanSave` is `false` (puppy cave), it is regenerated, else it is loaded.
 
-What this means is that we need some additional logic for generating a floor on entering a map based on a stair or entrance. So how do we define what kind of map gets generated? Vanilla just uses a simple piece of hardcoded logic: if the map ID is `areaRandDungeon`, generate a dungeon floor. This is messy since it relies on a ton of global variables and special-case hackery to specify which kinds of floors should be generated. I'm pretty sure this won't scale if we suddenly want a dungeon that generates nothing but floors in the shape of putits.
+What this means is that we need some additional logic for generating a floor on entering a map based on a stair or entrance. So how do we define what kind of map gets generated? vanilla just uses simple pieces of hardcoded logic: if the map ID is `areaRandDungeon` or some other ID that is supposed to "act like" a dungeon, like the Tower of Fire, generate a dungeon floor. This is messy since it relies on a ton of global variables and special-case hackery to specify which kinds of floors should be generated. I'm pretty sure this won't scale if we suddenly want a dungeon that generates nothing but floors in the shape of putits.
 
 Maybe what we need is a way to specify the layout of the dungeon, but nothing else, and state that we're expecting a map to be generated at this location at a future time, with this generator.
 
@@ -72,7 +72,7 @@ local area = {
 
 I'm not sure this is a good idea, because ideally you'd be able to just pass in a function that generates the map for you on each floor. But this has to get serialized, so no functions. So that means that logic has to be moved into a data definition.
 
-But, you know, why not aggregate everything into a single "area generator" function, which takes a dungeon floor and returns a map? That means less IDs to keep track of.
+But, you know, why not just aggregate everything into a single "area generator" function, which takes a dungeon floor and returns a map? That means less IDs to keep track of.
 
 ```lua
 local function generate_floor(floor)
@@ -95,11 +95,11 @@ data:add {
 area.floor_generator = "my_mod.my_neat_dungeon"
 ```
 
-`generate_floor()` *must* return a map, so we can just pass in a floor number and guarantee that we can get back something valid from it. Anything else is user error. This allows us to not have to worry about an area missing the blueprints for a specific floor and can just keep going until we reach the deepest level.
+Seems pretty simple. `on_generate_floor` *must* return a map, so we can just pass in a floor number and guarantee that we can get back something valid from it. Anything else is user error. This allows us to not have to worry about an area missing the blueprints for a specific floor and can just keep going until we reach the deepest level.
 
 This is also simpler than vanilla's dungeon creation logic, in that you could build vanilla's dungeon picking algorithms on top of this system. But this way you could *also* have a dungeon with nothing but wide open floors filled to the brim with kamikaze yeeks, if that's your thing.
 
-So now we have to be careful, in that each area cannot have two maps with the same floor number. But I think this is okay, because I don't understand why you'd want two floors with the same number. The important detail about map levels in OpenNefia is that the map's level (determining the quality of items generated on it and the difficulty of its monsters) is now separated from the ID of the floor, unlike vanilla. So the specific floor number now carries no relevance except for identifying the floor in the area. But you still have the choice of making it significant, like when calling vanilla's dungeon generator, where the floor ID would be copied to `map.level` such that the dungeon gets harder the deeper you go.
+So now we have to be careful, in that an area cannot have two maps with the same floor number. But I think this is okay, because I don't understand why you'd want two floors with the same number. The important detail about map levels in OpenNefia is that the map's level, determining the quality of items generated on it and the difficulty of its monsters, is now separated from the ID of the floor, unlike vanilla where generating dungeon floor 40 meant you'd get a map of difficulty 40. So the specific floor number now carries no relevance except for identifying the floor in the area. But you still have the choice of making it significant, like when calling vanilla's dungeon generator, where the floor ID would be copied to `map.level` such that the dungeon gets harder the deeper you go.
 
 ### Traversing a dungeon.
 
@@ -107,7 +107,7 @@ So now the question becomes: as someone traveling into a dungeon, how does gener
 
 To be honest, I think the way it was in vanilla was decent enough. One single integer, incremented when you travel down stairs, decremented when you travel up. We could customize this by configuring the stairs also, like if you wanted to invert the direction. Since the dungeon floor number is no longer tied directly to the map's difficulty, we won't have to worry about the significance of the number itself.
 
-So now we need a way of getting the current dungeon floor and updating the area, as we travel down the stairs.
+So now we need a way of getting the current dungeon floor and updating the area as we travel down the stairs.
 
 ```lua
 local next_floor = Area.current_floor() + self.floor_delta
@@ -150,7 +150,7 @@ Map.set_map(main_hub)
 main_hub:take_object(player, 10, 10)
 ```
 
-This should be the bare minimum amount of code it takes to accomplish this. At this point everything should be completely serializable.
+This should be the bare minimum amount of code it takes to accomplish this. At this point everything should be completely playable and serializable.
 
 ## Map archetypes.
 
@@ -362,7 +362,9 @@ So with all this in place, let's say I wanted to make that putit dungeon, which 
 
 ```lua
 local function generate_floor(floor)
-   return PutitParadise.generate_putit_shaped_map(floor)
+   local map = PutitParadise.generate_putit_shaped_map(floor)
+   map:set_archetype("my_mod.putit_paradise")
+   return map
 end
 
 data:add {
@@ -386,7 +388,6 @@ data:add {
    _type = "base.unique_area",
    _id = "putit_paradise"
    
-   archetype = "my_mod.putit_paradise",
    area_generator = "my_mod.putit_paradise",
    image = "elona.feat_area_castle",
 
