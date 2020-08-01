@@ -18,7 +18,6 @@ First we need some floors.
 ```lua
 local floors = {}
 for i = 1, 10 do
-   local floor = InstancedMap:new(20, 30)
    floors[i] = InstancedMap:new(20, 30)
    floors[i]:clear("cobble")
 end
