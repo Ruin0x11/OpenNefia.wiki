@@ -8,7 +8,7 @@ Let's take an example that's part of a legitimate goal of designing the engine: 
 
 The question is: How do you implement this feature on top of OpenNefia?
 
-Looking at the HSP code of oomSEST, n variant based off of omake overhaul, we can see that a new function has been added to implement this behavior, `skillexp2`:
+Looking at the HSP source code of oomSEST, a variant based off of omake overhaul, we can see that a new function has been added to implement this behavior, `skillexp2`:
 
 ```hsp
 #deffunc skillexp2 int skill_id, int chara, int base_exp, int skill_exp_divisor, int chara_exp_divisor
