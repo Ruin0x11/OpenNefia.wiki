@@ -1,4 +1,4 @@
-> *Note:* This feature is very WIP, and subject to a lot of change in the future.
+> *Note:* This feature is very WIP, and is subject to a lot of change in the future.
 
 Sometimes, you might end up wanting to change some behavior of the engine, but find that there are no existing event hooks that allow you to add the changes you want. This page will describe an experimental approach to accomplishing this.
 
