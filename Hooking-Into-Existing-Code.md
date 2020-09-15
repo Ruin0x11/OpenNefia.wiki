@@ -2,9 +2,9 @@
 
 Sometimes, you might end up wanting to change some behavior of the engine, but find that there are no existing event hooks that allow you to add the changes you want. This page will describe an experimental approach to accomplishing this.
 
-## A real-world example: Porting balance changes as mods
+## A real-world example: Porting game behavior changes as mods
 
-Let's take an example that's part of a legitimate goal of designing the engine: being able to port game balance changes from other variants. In omake overhaul, the behavior for experience gain was changed so that if a member of your party gains skill experience, other members in your party will also gain experience for that same skill based on their Learning stat.
+Let's take an example that's part of a legitimate goal of designing the engine: being able to port changes in game behavior from other variants. In omake overhaul, the behavior for experience gain was changed so that if a member of your party gains skill experience, other members in your party will also gain experience for that same skill based on their Learning stat.
 
 The question is: How do you implement this feature on top of OpenNefia?
 
