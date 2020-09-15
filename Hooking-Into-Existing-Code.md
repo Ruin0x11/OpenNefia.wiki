@@ -70,7 +70,7 @@ local function gain_skill_exp_in_party(orig_fn, chara, skill, base_exp, exp_divi
       end
    end
 
-   return table.unpack(results)
+   return table.unpack(results, 1, table.maxn(results))
 end
 
 Advice.add("around", Skill.gain_skill_exp, "[oo] Party skill experience gain", gain_skill_exp_in_party)
@@ -157,9 +157,11 @@ For functions that return a variable number of arguments, you might have to wrap
 local function advice(orig_fn, amount)
    local results = {orig_fn(amount)}
    -- ...
-   return table.unpack(results)
+   return table.unpack(results, 1, table.maxn(results))
 end
 ```
+
+The reason we call `table.unpack` with `table.maxn` is because `table.unpack` will stop if there is a `nil` value anywhere in the table, but there can be other values after the `nil` that will be missed, because by default Lua treats the first `nil` value as the end of the list part of the table. `table.maxn` will return the length of the list part, additionally counting `nil` values in between.
 
 3. There isn't a way to selectively apply advice to only some calls to the function and leave others unchanged. Advice will always be applied to everywhere the function gets called originally.
 
