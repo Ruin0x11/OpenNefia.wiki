@@ -89,7 +89,17 @@ To understand how an advised function behaves, it's important to understand the 
 - modify the arguments that get passed to the original function
 - modify the return values that get returned from the original function
 
-See the [source code](https://github.com/Ruin0x11/OpenNefia/blob/69427dabf21debd87525acba13e8b66df5684965/src/api/Advice.lua#L48) of the `Advice` module for the possible values of the location parameter.
+See the [source code](https://github.com/Ruin0x11/OpenNefia/blob/69427dabf21debd87525acba13e8b66df5684965/src/api/Advice.lua#L48) of the `Advice` module for more details on the possible values of the location parameter. A few brief descriptions of them:
+
+- `around`: Call the original function inline in your new code.
+- `before`/`after`: Call your new code before/after the original function gets called.
+- `override`: Completely ignore the original function and only call your new code.
+- `before_while`/`after_while`: Call the original/advice function, and if it returns truthy, also call the other advice/original function.
+- `before_until`/`after_until`: Call the original/advice function, and if it returns falsy, also call the other advice/original function.
+- `filter_args`: Modify the function arguments before the original function gets called.
+- `filter_return`: Modify the return values from the original function after it gets called.
+
+Note that you can add more than one piece of advice to a function. That way you can have advice from multiple different mods all affecting the same function, which can either be a good or bad thing. In case things get out of hand, there will also be the ability to enable or disable specific pieces of advice, or remove all advice from a function.
 
 In our example, we pass `"around"` as the location. This means our advice function should have a signature like `function(orig_fn, arg1, arg2, ...)`. The advice function will get passed the original function (`Skill.gain_skill_exp`) as the first argument, `orig_fn`. This way you can call the original function wherever you want in the code you add. The original function, `Skill.gain_skill_exp`, has the arguments `(chara, skill, base_exp, exp_divisor_stat, exp_divisor_level)`, so these will come after `orig_fn` in our advised function when using the `"around"` location.
 
@@ -99,7 +109,7 @@ The rest of the code is a direct port of `skillexp2` from the original HSP sourc
 
 One of the sticking points of many variants of Elona are the changes to game balance, like the rate at which you gain character or skill experience, or the cost of learning or training skills. The problem is that each variant has its own set of changes, each player has their own preferences, and due to the nature of the HSP codebase, all of the code changes for game balance adjustments are mutually exclusive to one another.
 
-The hope is that with OpenNefia, you'll be able to pick and choose the game balance changes you want, or even write your own:
+The hope is that with OpenNefia, you'll be able to pick and choose the game balance changes you want, write your own if you prefer, and even combine them together:
 
 ```lua
 function Calc.calc_skill_train_cost(skill_id, chara)
@@ -123,9 +133,18 @@ elseif config["my_mod.skill_train_cost_formula"] == "story" then
 else
    Advice.remove_all(Calc.calc_skill_train_cost)
 end
+
+-- And in addition to the above, cut the rate in half if we're playing on "Overdose" mode.
+local function overdose_modifier(cost)
+   if save.my_mod.is_overdose_mode then
+      return cost / 2
+   end
+   return cost
+end
+Advice.add("filter_return", Calc.calc_skill_train_cost, "Skill train cost: overdose mode modifier", overdose_modifier, { priority = 150000 })
 ```
 
-This relies on the formula being in a public module like `Calc`. As such, it's recommended to separate out common formulas like experience gain into their own functions in public modules. By doing this, you automatically add support for modifying the function using the advice system for free.
+This setup relies on the formulas you want to modify being in a public module like `Calc`. As such, when writing a mod for OpenNefia it's recommended to separate out common formulas like experience gain into their own functions in public modules. By doing this, you automatically add support for modifying the function using the advice system for free.
 
 ## Caveats
 
