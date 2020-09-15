@@ -112,6 +112,7 @@ One of the sticking points of many variants of Elona are the changes to game bal
 The hope is that with OpenNefia, you'll be able to pick and choose the game balance changes you want, write your own if you prefer, and even combine them together:
 
 ```lua
+-- Returns the amount of platinum that training a skill costs.
 function Calc.calc_skill_train_cost(skill_id, chara)
    return math.floor(chara:base_skill_level(skill_id) / 5 + 2)
 end
