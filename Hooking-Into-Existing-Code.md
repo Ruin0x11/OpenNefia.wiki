@@ -91,8 +91,8 @@ To understand how an advised function behaves, it's important to understand the 
 
 See the [source code](https://github.com/Ruin0x11/OpenNefia/blob/69427dabf21debd87525acba13e8b66df5684965/src/api/Advice.lua#L48) of the `Advice` module for more details on the possible values of the location parameter. A few brief descriptions of them:
 
-- `around`: Call the original function inline in your new code.
 - `before`/`after`: Call your new code before/after the original function gets called.
+- `around`: Call the original function inline in your new code.
 - `override`: Completely ignore the original function and only call your new code.
 - `before_while`/`after_while`: Call the original/advice function, and if it returns truthy, also call the other advice/original function.
 - `before_until`/`after_until`: Call the original/advice function, and if it returns falsy, also call the other advice/original function.
