@@ -20,5 +20,8 @@ Note that the information in this wiki can go out of date quickly. If you encoun
 - [[Engine Features]]
 - [[Creating User Interfaces]]
 
+### Extras
+- [[Hooking Into Existing Code]]
+
 ### Appendix
 - [[How do I...]]
