@@ -76,9 +76,9 @@ end
 Advice.add("around", Skill.gain_skill_exp, "[oo] Party skill experience gain", gain_skill_exp_in_party)
 ```
 
-To understand this code, we first have to understand a few other things, mainly centered around the `api.Advice` module. This module is how you add your own code to the functions you want. It takes a *location* like `"around"` that describes how the advice should be called, the function to be advised, an identifier for the advice as a string, and finally the actual advice function.
+To understand this code, we first have to understand a few other things, mostly centered around the `api.Advice` module. This module is how you add your own code to the functions you want. It takes a *location* like `"around"` that describes how the advice should be called, the function to be advised, an identifier for the advice as a string, and finally the actual advice function.
 
-> Note: To increase stability, `Advice.add()` will probably be changed in the future to take a module require path and function name (`mod.elona_sys.api.Skill`, `gain_skill_exp`) instead of a function object (`Skill.gain_skill_exp`). This is because functions can be renamed from one release of a mod to the next, so the function object would end up being `nil` in some cases.)
+> Note: To increase stability, `Advice.add()` will probably be changed in the future to take a module require path and function name (`mod.elona_sys.api.Skill`, `gain_skill_exp`) instead of a function object (`Skill.gain_skill_exp`). This is because functions can be renamed from one release of a mod to the next, so the function object would end up being `nil` in some cases.
 
 ### Advice locations
 
