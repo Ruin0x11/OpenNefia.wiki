@@ -62,9 +62,9 @@ local function gain_skill_exp_in_party(orig_fn, chara, skill, base_exp, exp_divi
       for _, ally in Chara.iter_allies(chara:current_map()) do
          if Chara.is_alive(ally) and ally ~= chara then
             local learning_lvl = ally:skill_level("elona.stat_learning")
-            local amount = base_exp / (20 - math.sqrt(math.clamp(learning_lvl, 1, 225)))
-            if amount > 0 then
-               orig_fn(ally, skill, amount, exp_divisor_stat, exp_divisor_level)
+            local extra_exp = base_exp / (20 - math.sqrt(math.clamp(learning_lvl, 1, 225)))
+            if extra_exp > 0 then
+               orig_fn(ally, skill, extra_exp, exp_divisor_stat, exp_divisor_level)
             end
          end
       end
