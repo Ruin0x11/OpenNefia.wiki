@@ -97,7 +97,7 @@ The rest of the code is a direct port of `skillexp2` from the original HSP sourc
 
 ## Another example: Changing common formulas
 
-One of the sticking points of many variants of Elona are the changes to game balance. The problem is that each variant has its own set of changes, each player has their own preferences, and due to the nature of the HSP codebase, all of the code changes for game balance adjustments are mutually exclusive to one another.
+One of the sticking points of many variants of Elona are the changes to game balance, like the rate at which you gain character or skill experience, or the cost of learning or training skills. The problem is that each variant has its own set of changes, each player has their own preferences, and due to the nature of the HSP codebase, all of the code changes for game balance adjustments are mutually exclusive to one another.
 
 The hope is that with OpenNefia, you'll be able to pick and choose the game balance changes you want, or even write your own:
 
