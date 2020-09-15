@@ -43,7 +43,7 @@ So where does `skillexp2` get called? Literally *everywhere*. In oomSEST, almost
 
 So our problem is that we have a piece of code that we can't change easily, because it's part of the engine and gets called in places outside of our control. What if there was a way to change the behavior of this function without needing to touch the original code?
 
-This is exactly the use case for a programming technique called [aspect-oriented programming](https://en.wikipedia.org/wiki/Aspect-oriented_programming). The idea is that you create a new function that modifies the original function in the way you want, and then add the modified function's behavior to every place that calls the original function. This new function you create to modify the original function is known as "[advice](https://en.wikipedia.org/wiki/Advice_(programming))", and adding our custom behavior to the original function is called "advising" the function.
+This is exactly the use case for a programming technique called [aspect-oriented programming](https://en.wikipedia.org/wiki/Aspect-oriented_programming). The idea is that you create a new function that modifies the original function in the way you want, and then add the modified function's behavior to every place that calls the original function transparently. This new function you create to modify the original function is known as "[advice](https://en.wikipedia.org/wiki/Advice_(programming))", and adding our custom behavior to the original function is called "advising" the function.
 
 ## An example of advice
 
