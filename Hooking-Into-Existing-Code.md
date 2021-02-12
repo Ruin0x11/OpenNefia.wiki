@@ -51,8 +51,8 @@ For a quick example, here is how we would implement `skillexp2` using advice in 
 
 ```lua
 local Chara = require("api.Chara")
-local Advice = require("api.Advice")
 local Skill = require("mod.elona_sys.api.Skill")
+local Advice = require("api.Advice")
 
 local function gain_skill_exp_in_party(orig_fn, chara, skill, base_exp, exp_divisor_stat, exp_divisor_level)
    local results = {orig_fn(chara, skill, base_exp, exp_divisor_stat, exp_divisor_level)}
