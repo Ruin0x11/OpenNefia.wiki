@@ -394,6 +394,18 @@ I think what we want is two separate layers. You have a defined "default" relati
 
 Parties would be *another* layer on top of those two features, for things like leader attacking causing aggro and following the leader.
 
+So how should characters react towards one another, given an affiliation?
+ 
+|         | Player | Ally | Citizen | Neutral | Enemy |
+|---------|--------|------|---------|---------|-------|
+| Player  | +      | +    | +       | +       | x     |
+| Ally    | +      | +    | +       | +       | x     |
+| Citizen | +      | +    | +       | +       | x     |
+| Neutral | +      | +    | +       | +       | x     |
+| Enemy   | x      | x    | x       | x       | +     |
+
+The only important case is enemy/non-enemy. But it's also important that enemies see each other as allies, or at least ignore each other.
+
 ### Part 3: Targeting
 I think we will go with `:get_target()` and `:set_target()` for these. Same with having one value for aggro, for now. But we will set the target and aggro in one go, in case it's desirable to associate one with the other. So `:set_target(cc, aggro)` and `:get_aggro(cc)`. It's not really common for one to not be set along with the other in the original, and doing it this way means we can potentially associate the two.
 
