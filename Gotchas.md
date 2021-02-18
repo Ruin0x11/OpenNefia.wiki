@@ -39,7 +39,3 @@ putit.color[1] = 255
 ```
 
 In the future, entries in `data` could become read-only after they're defined.
-
-# Storing uids on parent objects
-
-# Storing references to external objects on map objects
