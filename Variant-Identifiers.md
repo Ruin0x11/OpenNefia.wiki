@@ -10,7 +10,7 @@ The following are some examples of the proposed naming scheme.
 
 (TODO: These will need to be merged with https://github.com/Ruin0x11/elona_variants for preservation/consistency.)
 
-- `elona`
+- `elona_1_22`
   + Variant: Elona 
   + Version: 1.22
   + sha256: `7aba63dde658ec065a40263565cffc93e3f1d1d980618c6d388f42ed3270d543  elona.exe`
